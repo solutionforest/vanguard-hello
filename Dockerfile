@@ -1,7 +1,8 @@
-FROM php:8.3-cli-alpine
+FROM serversideup/php:8.3-fpm-nginx
 
-COPY index.php /app/index.php
+# Override webroot — our app lives at /var/www/html, not /var/www/html/public
+ENV NGINX_WEBROOT="/var/www/html"
 
-EXPOSE 80
+COPY --chown=www-data:www-data index.php /var/www/html/index.php
 
-CMD ["php", "-S", "0.0.0.0:80", "/app/index.php"]
+EXPOSE 8080
